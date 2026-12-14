@@ -57,7 +57,7 @@ python3 piloto/unidades/custo_gemini.py cenarios  # tokens e custo estimado
 - **Cenários e oráculos:** escritos pelos dois preparadores em novembro de 2026; oráculos congelados em 11/11/2026, antes da coleta.
 - **Respostas dos revisores:** sessão única de 11/11/2026, a distância, com quatro revisores (membros da equipe) e registro em Google Forms (`formularios/`). A planilha exportada foi reduzida a `dados/coleta/respostas_anonimizadas.csv`.
 - **Anonimização:** os revisores aparecem só como R1 a R4, desde os formulários (código pré-preenchido no link); nomes e e-mails não foram coletados. O vínculo entre código e pessoa fica só com os preparadores e não é publicado. O questionário de caracterização (`caracterizacao.csv`) tem apenas respostas em faixas.
-- **Classificação:** os dois preparadores classificaram de forma independente as alegações (`coleta/cego/alegacoes_P1.csv`, `alegacoes_P2.csv`) e as saídas do modelo (`modelo_P1.csv`, `modelo_P2.csv`), sem ver o revisor nem a condição (`chave.csv` desfaz o embaralhamento; `gerar_cego.py` e `gerar_modelo.py` geram essas planilhas). O consenso está em `alegacoes_consenso.csv` e `modelo_consenso.csv`; a classificação usada nas análises, em `coleta/classificacao.csv`.
+- **Classificação:** os dois preparadores classificaram as alegações (`coleta/cego/alegacoes_P1.csv`, `alegacoes_P2.csv`) e as saídas do modelo (`modelo_P1.csv`, `modelo_P2.csv`), sem ver o revisor nem a condição (`chave.csv` desfaz o embaralhamento; `gerar_cego.py` e `gerar_modelo.py` geram essas planilhas). O consenso está em `alegacoes_consenso.csv` e `modelo_consenso.csv`; a classificação usada nas análises, em `coleta/classificacao.csv`. A proposta de classificação das alegações feita com o Claude em 15/11/2026, antes da dos preparadores, está em `coleta/cego/alegacoes_proposta.csv`; P2 a viu antes de classificar e P1 classificou sem vê-la (`kappa.py proposta` compara a proposta com cada um).
 
 ## 5. O modelo usado
 
@@ -78,6 +78,7 @@ python3 piloto/unidades/custo_gemini.py cenarios  # tokens e custo estimado
 | Tabela 5 (tempo por cenário) e análise sem a 1ª revisão | `dados/coleta/analisar.py` → `resumo.txt` |
 | Tabela 6 (desempenho bruto do modelo) | `dados/coleta/consenso.py` → `modelo_bruto.txt`, a partir de `coleta/cego/modelo_consenso.csv` |
 | Kappa e acordo (Seção 5.5) | `dados/coleta/kappa.py` e `kappa.py modelo` |
+| Kappa da proposta de classificação feita com o Claude (Seção 5.5) | `dados/coleta/kappa.py proposta`, a partir de `coleta/cego/alegacoes_proposta.csv` |
 | Caracterização dos revisores (Seção 5.1) | `dados/coleta/caracterizacao.csv` |
 | Durações das sessões e largada | `dados/sessao.md` e `resumo.txt` |
 | Discussão (diferença por posição, detecção por metade da sessão, média por revisor) | `dados/coleta/analisar.py` → `resumo.txt` |
@@ -87,6 +88,6 @@ python3 piloto/unidades/custo_gemini.py cenarios  # tokens e custo estimado
 
 Código sob MIT ([`LICENSE`](LICENSE)); dados, cenários, respostas do modelo, formulários e documentos sob CC BY 4.0 ([`LICENSE-DADOS.md`](LICENSE-DADOS.md)).
 
-DOI do pacote (Zenodo): *a preencher após a release v1.0*.
+DOI do pacote (Zenodo): [10.5281/zenodo.25202263](https://doi.org/10.5281/zenodo.25202263), que reúne todas as versões e leva à mais recente. A versão citada no artigo tem DOI próprio, indicado na seção de Disponibilidade de Artefatos.
 
-> KRAEMER, A. W.; KANAAN, F. H. H.; ORTIZ, G. C.; ANJOS, G. F.; CABRAL, M. D.; SILVA, R. T. Revisão assistida por IA em Verificação e Validação: eficiência e detecção de defeitos frente à revisão humana. Artigo da disciplina Verificação e Validação (AL0342), Universidade Federal do Pampa, Alegrete, 2026. Pacote de replicação: https://doi.org/10.5281/zenodo.XXXXXXX.
+> KRAEMER, A. W.; KANAAN, F. H. H.; ORTIZ, G. C.; ANJOS, G. F.; CABRAL, M. D.; SILVA, R. T. Revisão assistida por IA em Verificação e Validação: eficiência e detecção de defeitos frente à revisão humana. Artigo da disciplina Verificação e Validação (AL0342), Universidade Federal do Pampa, Alegrete, 2026. Pacote de replicação: https://doi.org/10.5281/zenodo.25202263.

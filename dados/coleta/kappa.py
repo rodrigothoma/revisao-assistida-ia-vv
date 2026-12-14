@@ -9,6 +9,11 @@ Limiar (Baltes et al., 2026): < 0,667 refazer; 0,667-0,8 provisório; > 0,8 conf
 
 Uso: python3 dados/coleta/kappa.py           (alegações dos revisores)
      python3 dados/coleta/kappa.py modelo    (saídas do modelo; linhas com item 0 são ignoradas)
+     python3 dados/coleta/kappa.py proposta  (proposta de classificação feita com o Claude, contra P1 e contra P2)
+
+A proposta (cego/alegacoes_proposta.csv) é a classificação feita com o Claude em
+15/11/2026, antes da dos preparadores, reescrita no formato das planilhas cegas por
+meio de chave.csv. P2 a viu antes de classificar; P1 classificou sem vê-la.
 """
 import csv
 import sys
@@ -50,9 +55,7 @@ def ler(prefixo):
     return out
 
 
-def main():
-    nome = "modelo" if sys.argv[1:] == ["modelo"] else "alegacoes"
-    a, b = ler(f"{nome}_P1"), ler(f"{nome}_P2")
+def comparar(a, b, na, nb):
     vazios = sorted(c for c in a if not a[c][1] or not b[c][1])
     if vazios:
         raise SystemExit(f"Classificação incompleta ({len(vazios)}): {vazios[:10]}")
@@ -64,9 +67,20 @@ def main():
         print(f"{nome:6} n={len(g):2}  acordo={100 * po:5.1f}%  kappa={ks}  {faixa(k)}")
     div = [p for p in pares if p[1] != p[2]]
     print(f"\nDivergências ({len(div)}):")
-    for c, a, b, cod in div:
-        print(f"  {cod} ({c}): P1={a}  P2={b}")
+    for c, x, y, cod in div:
+        print(f"  {cod} ({c}): {na}={x}  {nb}={y}")
 
+
+def main():
+    if sys.argv[1:] == ["proposta"]:
+        prop = ler("alegacoes_proposta")
+        for outro in ("P1", "P2"):
+            print(f"== Proposta x {outro}")
+            comparar(prop, ler(f"alegacoes_{outro}"), "Proposta", outro)
+            print()
+        return
+    nome = "modelo" if sys.argv[1:] == ["modelo"] else "alegacoes"
+    comparar(ler(f"{nome}_P1"), ler(f"{nome}_P2"), "P1", "P2")
 
 if __name__ == "__main__":
     main()
