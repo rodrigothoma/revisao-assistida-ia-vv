@@ -4,9 +4,7 @@ title: "Pacote de replicação: Revisão assistida por IA em Verificação e Val
 type: dataset
 version: "1.0.2"
 date-released: "2026-12-14"
-license:
-  - CC-BY-4.0
-  - MIT
+license: "CC-BY-4.0"
 repository-code: "https://github.com/rodrigothoma/revisao-assistida-ia-vv"
 # DOI que reúne todas as versões no Zenodo; o de cada versão está no README e no artigo.
 doi: 10.5281/zenodo.25202263
