@@ -28,6 +28,7 @@ dados/
 piloto/            piloto com o Defects4J (Lang-10 e Lang-12), que motivou a troca do objeto;
                    unidades/gerar_sugestoes.py é o script de chamada à API usado também nos cenários
 apendices.md       instruções ao modelo e evidência de viabilidade (antigos apêndices A e B do artigo)
+CHECKLIST_LLM.md   checklist de relato de estudos com LLM (Baltes et al.) aplicado ao estudo
 ```
 
 ## 3. Como reproduzir

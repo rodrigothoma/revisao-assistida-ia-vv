@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Se usar este material, cite o artigo e o pacote de replicação."
 title: "Pacote de replicação: Revisão assistida por IA em Verificação e Validação: eficiência e detecção de defeitos frente à revisão humana"
 type: dataset
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-14"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/rodrigothoma/revisao-assistida-ia-vv"
